@@ -3,17 +3,50 @@
 {% block title %}Register{% endblock %}
 
 {% block body %}
-    <h1>Register</h1>
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">
+                rg
+            </div>
+            <h1 class="auth-title">Create your account</h1>
+            <p class="auth-subtitle">Fill in your details to get started.</p>
+        </div>
 
-    {{ form_errors(registrationForm) }}
+        {% if form_errors(registrationForm) %}
+            <div class="auth-alert auth-alert-error">
+                {{ form_errors(registrationForm) }}
+            </div>
+        {% endif %}
 
-    {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.username) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password'
-        }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+        {{ form_start(registrationForm) }}
+            <div class="auth-field">
+                <label class="auth-label" for="registration_form_username">Username</label>
+                {{ form_widget(registrationForm.username, {'attr': {'class': 'auth-input'}}) }}
+            </div>
 
-        <button type="submit" class="btn">Register</button>
-    {{ form_end(registrationForm) }}
+            <div class="auth-field">
+                <label class="auth-label" for="registration_form_email">Email</label>
+                {{ form_widget(registrationForm.email, {'attr': {'class': 'auth-input'}}) }}
+            </div>
+
+            <div class="auth-field">
+                <label class="auth-label" for="registration_form_plainPassword">Password</label>
+                {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'auth-input'}}) }}
+            </div>
+
+            <div class="auth-field" style="font-size: 0.82rem; color: #cbd5f5;">
+                {{ form_widget(registrationForm.agreeTerms) }}
+                {{ form_label(registrationForm.agreeTerms) }}
+            </div>
+
+            <button type="submit" class="btn auth-submit">Register</button>
+        {{ form_end(registrationForm) }}
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="{{ path('app_login') }}">Log in</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

@@ -3,26 +3,67 @@
 {% block title %}Log in!{% endblock %}
 
 {% block body %}
-<form method="post">
-    {% if error %}
-        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-    {% endif %}
-
-    {% if app.user %}
-        <div class="mb-3">
-            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">
+                in
+            </div>
+            <h1 class="auth-title">Sign in to your account</h1>
+            <p class="auth-subtitle">Use your username and password to continue.</p>
         </div>
-    {% endif %}
 
-    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-    <label for="inputUsername">Username</label>
-    <input type="text" value="{{ last_username }}" name="username" id="inputUsername" class="form-control" autocomplete="username" required autofocus>
-    <label for="inputPassword">Password</label>
-    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
-    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+        {% if error %}
+            <div class="auth-alert auth-alert-error">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
 
-    <button class="btn btn-lg btn-primary" type="submit">
-        Sign in
-    </button>
-</form>
+        {% if app.user %}
+            <div class="auth-alert auth-alert-info">
+                You are logged in as <strong>{{ app.user.userIdentifier }}</strong>,
+                <a href="{{ logout_path() }}">Logout</a>
+            </div>
+        {% endif %}
+
+        <form method="post">
+            <div class="auth-field">
+                <label for="inputUsername" class="auth-label">Username</label>
+                <input
+                    type="text"
+                    value="{{ last_username }}"
+                    name="username"
+                    id="inputUsername"
+                    class="form-control auth-input"
+                    autocomplete="username"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="auth-field">
+                <label for="inputPassword" class="auth-label">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="inputPassword"
+                    class="form-control auth-input"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+            <button class="btn btn-lg btn-primary auth-submit" type="submit">
+                Sign in
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Don’t have an account?
+            <a href="{{ path('app_register') }}">Register</a>
+        </div>
+    </div>
+</div>
 {% endblock %}
